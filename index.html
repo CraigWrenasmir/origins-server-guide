@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Origins Atlas — A guide for joining the server</title>
+<meta name="description" content="A guide for Enbyprofen's friends — how to set up Minecraft, install the modpack, and join the Origins server.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void:           #0a0a1f;
+    --void-deep:      #050514;
+    --void-soft:      #14143a;
+    --moon:           #f4ead5;
+    --moon-warm:      #ead9a8;
+    --gold:           #d4af37;
+    --gold-dim:       #8a7530;
+    --silver:         #c0c4e0;
+    --silver-dim:     #6a6f95;
+    --violet:         #8b7eff;
+    --violet-deep:    #3a2d7a;
+    --crimson:        #e26475;
+    --ember:          #e88a4f;
+
+    --serif:   'Newsreader', Georgia, 'Times New Roman', serif;
+    --display: 'Cinzel', 'Times New Roman', serif;
+    --mono:    'VT323', 'Courier New', monospace;
+
+    --max-w: 880px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--void);
+    color: var(--moon);
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* —— Cosmic background layers —— */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 90% 60% at 18% 0%, rgba(58, 45, 122, 0.55) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 50% at 85% 35%, rgba(139, 126, 255, 0.18) 0%, transparent 65%),
+      radial-gradient(ellipse 80% 50% at 50% 100%, rgba(212, 175, 55, 0.07) 0%, transparent 70%),
+      linear-gradient(180deg, var(--void-deep) 0%, var(--void) 30%, var(--void-soft) 100%);
+    pointer-events: none; z-index: -2;
+  }
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 22px 31px,  rgba(244, 234, 213, 0.85), transparent),
+      radial-gradient(1px 1px at 47px 73px,  rgba(244, 234, 213, 0.55), transparent),
+      radial-gradient(1px 1px at 95px 41px,  rgba(212, 175, 55, 0.70), transparent),
+      radial-gradient(1px 1px at 137px 89px, rgba(244, 234, 213, 0.40), transparent),
+      radial-gradient(2px 2px at 168px 33px, rgba(244, 234, 213, 0.95), transparent),
+      radial-gradient(1px 1px at 211px 105px,rgba(212, 175, 55, 0.45), transparent),
+      radial-gradient(1px 1px at 257px 58px, rgba(244, 234, 213, 0.65), transparent),
+      radial-gradient(1px 1px at 309px 21px, rgba(244, 234, 213, 0.35), transparent),
+      radial-gradient(2px 2px at 358px 117px,rgba(244, 234, 213, 0.55), transparent);
+    background-size: 400px 220px;
+    background-repeat: repeat;
+    opacity: 0.7;
+    animation: drift 300s linear infinite;
+    pointer-events: none; z-index: -1;
+  }
+  @keyframes drift {
+    from { background-position: 0 0; }
+    to   { background-position: -1600px 880px; }
+  }
+
+  /* —— Layout —— */
+  .page { max-width: var(--max-w); margin: 0 auto; padding: 0 28px; }
+
+  /* —— Hero —— */
+  .hero {
+    padding: 92px 28px 56px;
+    text-align: center;
+    position: relative;
+  }
+  .hero-moon {
+    width: 168px; height: 168px;
+    margin: 0 auto 36px;
+    position: relative;
+    animation: moon-float 9s ease-in-out infinite;
+  }
+  @keyframes moon-float {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50%      { transform: translateY(-10px) rotate(-2deg); }
+  }
+  .hero-moon svg { width: 100%; height: 100%; }
+  .hero-overline {
+    font-family: var(--mono);
+    color: var(--gold);
+    letter-spacing: 0.42em;
+    font-size: 18px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .hero-title {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(2.6rem, 7vw, 4.4rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin: 0 0 18px;
+    background: linear-gradient(180deg, var(--moon) 0%, var(--moon-warm) 60%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-sub {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--silver);
+    max-width: 540px;
+    margin: 0 auto;
+  }
+  .hero-asterism {
+    margin: 38px 0 0;
+    color: var(--gold);
+    letter-spacing: 1.2em;
+    font-size: 14px;
+    opacity: 0.7;
+  }
+
+  /* —— Section scaffolding —— */
+  section { padding: 56px 0; position: relative; }
+  .section-head { text-align: center; margin-bottom: 40px; }
+  .overline {
+    font-family: var(--mono);
+    color: var(--gold);
+    letter-spacing: 0.4em;
+    font-size: 15px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 10px;
+  }
+  h2 {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    letter-spacing: 0.04em;
+    margin: 0 0 8px;
+    color: var(--moon);
+  }
+  .section-intro {
+    color: var(--silver);
+    font-style: italic;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  /* —— Passphrase —— */
+  .passphrase {
+    padding-top: 32px;
+  }
+  .address-frame {
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    background: linear-gradient(180deg, rgba(20, 20, 58, 0.6), rgba(10, 10, 31, 0.85));
+    padding: 28px 24px 24px;
+    position: relative;
+    max-width: 560px;
+    margin: 0 auto;
+    box-shadow:
+      0 0 0 1px rgba(212, 175, 55, 0.08),
+      0 30px 80px -30px rgba(139, 126, 255, 0.4),
+      inset 0 1px 0 rgba(244, 234, 213, 0.04);
+  }
+  .address-frame::before,
+  .address-frame::after {
+    content: '';
+    position: absolute;
+    width: 12px; height: 12px;
+    border: 1px solid var(--gold);
+  }
+  .address-frame::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+  .address-frame::after  { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+  .address-row {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  #server-address {
+    flex: 1 1 auto;
+    font-family: var(--mono);
+    font-size: clamp(1.5rem, 4vw, 2.1rem);
+    color: var(--moon);
+    letter-spacing: 0.05em;
+    padding: 12px 14px;
+    background: var(--void-deep);
+    border: 1px solid rgba(139, 126, 255, 0.2);
+    user-select: all;
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .copy-btn {
+    flex: 0 0 auto;
+    font-family: var(--mono);
+    font-size: 1.1rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    background: var(--gold);
+    color: var(--void-deep);
+    border: none;
+    padding: 12px 22px;
+    cursor: pointer;
+    transition: transform .15s, background .15s, box-shadow .15s;
+  }
+  .copy-btn:hover {
+    background: var(--moon-warm);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px -8px rgba(212, 175, 55, 0.5);
+  }
+  .copy-btn:active { transform: translateY(0); }
+  .copy-btn.copied { background: var(--violet); color: var(--moon); }
+  .address-note {
+    color: var(--silver);
+    font-style: italic;
+    margin-top: 14px;
+    font-size: 0.95rem;
+  }
+
+  /* —— Stat grid (server details) —— */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1px;
+    background: rgba(212, 175, 55, 0.18);
+    border: 1px solid rgba(212, 175, 55, 0.18);
+    margin: 36px auto 0;
+    max-width: 720px;
+  }
+  .stat {
+    background: var(--void);
+    padding: 18px 20px;
+    text-align: center;
+  }
+  .stat dt {
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    color: var(--gold);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .stat dd {
+    margin: 0;
+    font-family: var(--display);
+    font-size: 1.15rem;
+    color: var(--moon);
+    letter-spacing: 0.04em;
+  }
+
+  /* —— Grimoire (download) —— */
+  .grimoire { padding-top: 60px; }
+  .download-frame {
+    max-width: 560px;
+    margin: 24px auto 0;
+    padding: 28px 26px;
+    background: linear-gradient(180deg, rgba(58, 45, 122, 0.30), rgba(10, 10, 31, 0.6));
+    border: 1px solid rgba(139, 126, 255, 0.35);
+    text-align: center;
+    position: relative;
+    box-shadow:
+      0 0 0 1px rgba(139, 126, 255, 0.08),
+      0 30px 80px -30px rgba(139, 126, 255, 0.5),
+      inset 0 1px 0 rgba(244, 234, 213, 0.05);
+  }
+  .download-frame::before,
+  .download-frame::after {
+    content: '';
+    position: absolute;
+    width: 12px; height: 12px;
+    border: 1px solid var(--violet);
+  }
+  .download-frame::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+  .download-frame::after  { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+  .grimoire-meta {
+    font-family: var(--mono);
+    color: var(--violet);
+    letter-spacing: 0.2em;
+    font-size: 0.92rem;
+    text-transform: uppercase;
+    margin: 0 0 18px;
+  }
+  .download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--display);
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, var(--moon) 0%, var(--moon-warm) 100%);
+    color: var(--void-deep);
+    text-decoration: none;
+    padding: 14px 28px;
+    transition: transform .15s, box-shadow .2s, background .2s;
+    border: 1px solid var(--moon);
+  }
+  .download-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 10px 30px -8px rgba(244, 234, 213, 0.45),
+      0 0 40px -4px rgba(212, 175, 55, 0.3);
+    background: linear-gradient(180deg, #fff8e3 0%, var(--moon) 100%);
+  }
+  .download-btn:active { transform: translateY(0); }
+  .download-glyph {
+    font-family: var(--mono);
+    font-size: 1.3rem;
+    line-height: 1;
+  }
+  .grimoire-note {
+    margin: 22px auto 0;
+    max-width: 480px;
+    color: var(--silver);
+    font-style: italic;
+    font-size: 0.92rem;
+  }
+  .grimoire-note em { color: var(--moon-warm); font-style: italic; }
+
+  /* —— Whitelist call-out —— */
+  .whitelist-note {
+    margin: 28px auto 0;
+    max-width: 560px;
+    padding: 20px 24px;
+    border-left: 2px solid var(--gold);
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.07), transparent 80%);
+    color: var(--moon-warm);
+    font-size: 0.97rem;
+  }
+  .whitelist-note strong { color: var(--gold); font-family: var(--display); letter-spacing: 0.05em; }
+  .whitelist-note .ign { font-family: var(--mono); color: var(--moon); background: var(--void-deep); padding: 1px 8px; border-radius: 2px; }
+
+  /* —— Ritual steps —— */
+  .ritual { padding-top: 80px; }
+  .steps { list-style: none; padding: 0; margin: 0; counter-reset: step-counter; }
+  .step {
+    display: block;
+    border-top: 1px solid rgba(244, 234, 213, 0.08);
+    padding: 24px 0;
+    transition: opacity .3s;
+  }
+  .step:last-child { border-bottom: 1px solid rgba(244, 234, 213, 0.08); }
+  .step label {
+    display: grid;
+    grid-template-columns: 48px 28px 1fr;
+    align-items: start;
+    gap: 16px;
+    cursor: pointer;
+  }
+  .step-num {
+    font-family: var(--display);
+    font-size: 1.5rem;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+    line-height: 1.4;
+    font-variant-numeric: oldstyle-nums;
+  }
+  .step-check {
+    width: 24px; height: 24px;
+    margin-top: 6px;
+    flex-shrink: 0;
+    -webkit-appearance: none;
+    appearance: none;
+    background: var(--void-deep);
+    border: 1px solid var(--silver-dim);
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative;
+    transition: all .15s;
+  }
+  .step-check:hover { border-color: var(--gold); }
+  .step-check:checked {
+    background: var(--gold);
+    border-color: var(--gold);
+    box-shadow: 0 0 16px -4px rgba(212, 175, 55, 0.7);
+  }
+  .step-check:checked::after {
+    content: '';
+    position: absolute;
+    left: 7px; top: 2px;
+    width: 8px; height: 14px;
+    border: solid var(--void-deep);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .step-body h3 {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 1.25rem;
+    margin: 4px 0 6px;
+    letter-spacing: 0.03em;
+    color: var(--moon);
+  }
+  .step-body p { margin: 0 0 6px; color: var(--silver); }
+  .step-body p:last-child { margin-bottom: 0; }
+  .step-body a {
+    color: var(--violet);
+    text-decoration: underline;
+    text-decoration-color: rgba(139, 126, 255, 0.4);
+    text-underline-offset: 3px;
+    transition: color .15s;
+  }
+  .step-body a:hover { color: var(--moon); text-decoration-color: var(--moon); }
+  .step-body code {
+    font-family: var(--mono);
+    font-size: 1.05em;
+    color: var(--moon-warm);
+    background: rgba(244, 234, 213, 0.08);
+    padding: 1px 6px;
+    border-radius: 2px;
+  }
+  .step:has(.step-check:checked) .step-body h3 { color: var(--silver-dim); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .step:has(.step-check:checked) .step-num { color: var(--silver-dim); }
+
+  /* —— The Pack —— */
+  .pack { padding-top: 60px; }
+  .mod-group { margin-top: 30px; }
+  .mod-group-label {
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    color: var(--gold);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .mod-group-label::after {
+    content: ''; flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(212, 175, 55, 0.35), transparent);
+  }
+  .mod-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 8px;
+  }
+  .mod {
+    padding: 12px 14px;
+    background: rgba(20, 20, 58, 0.4);
+    border: 1px solid rgba(244, 234, 213, 0.05);
+    display: flex; align-items: center; gap: 10px;
+    transition: border-color .15s, background .15s;
+  }
+  .mod:hover { border-color: rgba(212, 175, 55, 0.3); background: rgba(20, 20, 58, 0.7); }
+  .mod-glyph {
+    color: var(--gold);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .mod-name {
+    font-family: var(--display);
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    color: var(--moon);
+  }
+  .mod-tag {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--silver-dim);
+    margin-left: auto;
+  }
+
+  /* —— Warning block —— */
+  .warning {
+    margin: 36px 0 0;
+    padding: 22px 24px;
+    background: linear-gradient(180deg, rgba(226, 100, 117, 0.10), rgba(226, 100, 117, 0.03));
+    border: 1px solid rgba(226, 100, 117, 0.4);
+    position: relative;
+  }
+  .warning::before {
+    content: '⚠';
+    font-size: 1.4rem;
+    color: var(--crimson);
+    margin-right: 10px;
+    line-height: 1;
+  }
+  .warning strong {
+    font-family: var(--display);
+    color: var(--crimson);
+    letter-spacing: 0.04em;
+  }
+  .warning code { font-family: var(--mono); background: rgba(0,0,0,0.4); padding: 1px 6px; color: var(--moon-warm); }
+
+  /* —— Incantations (commands) —— */
+  .incantations { padding-top: 60px; }
+  .spells {
+    display: grid;
+    gap: 14px;
+    margin-top: 30px;
+  }
+  .spell {
+    padding: 18px 22px;
+    background: linear-gradient(90deg, rgba(58, 45, 122, 0.25), transparent 90%);
+    border-left: 2px solid var(--violet);
+    display: grid;
+    grid-template-columns: minmax(160px, auto) 1fr;
+    gap: 22px;
+    align-items: baseline;
+  }
+  .spell code {
+    font-family: var(--mono);
+    font-size: 1.25rem;
+    color: var(--moon-warm);
+    letter-spacing: 0.02em;
+  }
+  .spell p { margin: 0; color: var(--silver); }
+
+  /* —— Troubleshooting —— */
+  .hexes { padding-top: 60px; }
+  details {
+    border-top: 1px solid rgba(244, 234, 213, 0.08);
+    padding: 18px 0;
+  }
+  details:last-of-type { border-bottom: 1px solid rgba(244, 234, 213, 0.08); }
+  summary {
+    cursor: pointer;
+    font-family: var(--display);
+    font-size: 1.1rem;
+    letter-spacing: 0.03em;
+    color: var(--moon);
+    list-style: none;
+    display: flex; align-items: center; gap: 14px;
+    transition: color .15s;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::before {
+    content: '✦';
+    color: var(--gold);
+    font-size: 0.9rem;
+    transition: transform .2s;
+  }
+  details[open] summary::before { transform: rotate(180deg); }
+  summary:hover { color: var(--gold); }
+  details > div {
+    padding: 12px 0 4px 26px;
+    color: var(--silver);
+  }
+  details code {
+    font-family: var(--mono);
+    font-size: 1.05em;
+    color: var(--moon-warm);
+    background: rgba(244, 234, 213, 0.06);
+    padding: 1px 6px;
+    border-radius: 2px;
+  }
+
+  /* —— Footer —— */
+  footer {
+    margin-top: 60px;
+    padding: 50px 0 64px;
+    text-align: center;
+    color: var(--silver-dim);
+    font-size: 0.92rem;
+    font-style: italic;
+    border-top: 1px solid rgba(244, 234, 213, 0.06);
+  }
+  footer .asterism {
+    color: var(--gold);
+    letter-spacing: 1.2em;
+    margin-bottom: 18px;
+    opacity: 0.5;
+  }
+
+  /* —— Toast —— */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 40px;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--void-deep);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 12px 22px;
+    font-family: var(--mono);
+    letter-spacing: 0.16em;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s, transform .25s;
+    z-index: 100;
+    box-shadow: 0 12px 40px -10px rgba(212, 175, 55, 0.4);
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* —— Reveal on load —— */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: reveal-in 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .reveal-1 { animation-delay: 0.1s; }
+  .reveal-2 { animation-delay: 0.3s; }
+  .reveal-3 { animation-delay: 0.5s; }
+  .reveal-4 { animation-delay: 0.7s; }
+  @keyframes reveal-in {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* —— Responsive —— */
+  @media (max-width: 540px) {
+    body { font-size: 16px; }
+    .hero { padding-top: 56px; padding-bottom: 36px; }
+    .hero-moon { width: 132px; height: 132px; margin-bottom: 26px; }
+    .page { padding: 0 20px; }
+    .address-frame { padding: 22px 18px; }
+    #server-address { font-size: 1.3rem; padding: 10px 12px; }
+    .copy-btn { width: 100%; }
+    .address-row { gap: 10px; }
+    .step label { grid-template-columns: 32px 24px 1fr; gap: 12px; }
+    .step-num { font-size: 1.2rem; }
+    .spell { grid-template-columns: 1fr; gap: 6px; }
+    .mod-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ──────────────────────────────────────── HERO ──────────────────────────────────────── -->
+<header class="hero">
+  <div class="hero-moon reveal reveal-1" aria-hidden="true">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="moonGrad" cx="35%" cy="35%" r="65%">
+          <stop offset="0%"   stop-color="#fbf3df"/>
+          <stop offset="55%"  stop-color="#ead9a8"/>
+          <stop offset="100%" stop-color="#8a7530"/>
+        </radialGradient>
+        <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"   stop-color="rgba(244,234,213,0.35)"/>
+          <stop offset="60%"  stop-color="rgba(212,175,55,0.10)"/>
+          <stop offset="100%" stop-color="rgba(212,175,55,0)"/>
+        </radialGradient>
+        <mask id="crescent">
+          <rect width="200" height="200" fill="black"/>
+          <circle cx="100" cy="100" r="78" fill="white"/>
+          <circle cx="132" cy="92"  r="70" fill="black"/>
+        </mask>
+      </defs>
+      <circle cx="100" cy="100" r="98" fill="url(#moonGlow)"/>
+      <circle cx="100" cy="100" r="78" fill="url(#moonGrad)" mask="url(#crescent)"/>
+      <g mask="url(#crescent)" opacity="0.35">
+        <circle cx="68"  cy="78"  r="5" fill="#7c6628"/>
+        <circle cx="55"  cy="110" r="3" fill="#7c6628"/>
+        <circle cx="78"  cy="135" r="4" fill="#7c6628"/>
+        <circle cx="48"  cy="92"  r="2" fill="#7c6628"/>
+        <circle cx="90"  cy="62"  r="2.5" fill="#7c6628"/>
+        <circle cx="62"  cy="155" r="2.5" fill="#7c6628"/>
+      </g>
+    </svg>
+  </div>
+  <div class="reveal reveal-2">
+    <p class="hero-overline">Enbyprofen's Server · Field Guide</p>
+    <h1 class="hero-title">Origins<br>Atlas</h1>
+    <p class="hero-sub">Everything you need to set up your Minecraft client and join the server. Read top to bottom — your progress will save.</p>
+    <div class="hero-asterism">✦ · ✧ · ✦</div>
+  </div>
+</header>
+
+<div class="page">
+
+<!-- ──────────────────────────────────────── PASSPHRASE ──────────────────────────────────────── -->
+<section class="passphrase reveal reveal-3">
+  <div class="section-head">
+    <span class="overline">The Passphrase</span>
+    <h2>Server Address</h2>
+  </div>
+
+  <div class="address-frame">
+    <p class="overline" style="font-size: 12px; margin-bottom: 4px;">Paste into Minecraft → Multiplayer → Add Server</p>
+    <div class="address-row">
+      <code id="server-address">51.161.142.216:25567</code>
+      <button class="copy-btn" id="copy-btn" type="button" aria-label="Copy server address">Copy</button>
+    </div>
+    <p class="address-note">Tap or click <em>Copy</em>, then paste it as the Server Address.</p>
+  </div>
+
+  <dl class="stats">
+    <div class="stat"><dt>Game</dt><dd>Minecraft Java</dd></div>
+    <div class="stat"><dt>Version</dt><dd>1.20.1</dd></div>
+    <div class="stat"><dt>Loader</dt><dd>Forge 47.4.10</dd></div>
+    <div class="stat"><dt>Region</dt><dd>Sydney, AU</dd></div>
+  </dl>
+
+  <div class="whitelist-note">
+    <strong>One thing first.</strong> The server is whitelisted — only invited players can join. Once you've installed Minecraft, message Enbyprofen your exact Minecraft username (the one shown when you log in, e.g. <span class="ign">YourNameHere</span>) and they'll add you. Without that, the server will boot you out.
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────── GRIMOIRE (DOWNLOAD) ──────────────────────────────────────── -->
+<section class="grimoire">
+  <div class="section-head">
+    <span class="overline">The Grimoire</span>
+    <h2>The Modpack</h2>
+    <p class="section-intro">The exact set of mods that match the server. Download, then import in Step III below.</p>
+  </div>
+
+  <div class="download-frame">
+    <p class="grimoire-meta">origins-server-pack.zip · 19 mods · 24 MB</p>
+    <a class="download-btn" href="origins-server-pack.zip" download="origins-server-pack.zip">
+      <span class="download-glyph">⬇</span>
+      <span>Download the Pack</span>
+    </a>
+    <p class="grimoire-note">Friends-only link — please don't share this beyond the server. The "proper" way to publish a modpack is via <em>Modrinth</em>, which we'll do later. For now, this is the quickest path to get you set up.</p>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────── RITUAL ──────────────────────────────────────── -->
+<section class="ritual">
+  <div class="section-head">
+    <span class="overline">Seven Steps</span>
+    <h2>The Setup Ritual</h2>
+    <p class="section-intro">Tick each one as you finish it. Your progress saves on this device, so you can come back later.</p>
+  </div>
+
+  <ol class="steps">
+
+    <li class="step">
+      <label>
+        <span class="step-num">I</span>
+        <input type="checkbox" class="step-check" data-key="step-1">
+        <div class="step-body">
+          <h3>Install the CurseForge launcher</h3>
+          <p>Download it from <a href="https://www.curseforge.com/download/app" target="_blank" rel="noopener">curseforge.com/download/app</a>. It's free. Install it like any other app.</p>
+          <p><em>Already have a Minecraft launcher you like (Prism, Modrinth)?</em> Those work too, but the rest of these instructions assume CurseForge.</p>
+        </div>
+      </label>
+    </li>
+
+    <li class="step">
+      <label>
+        <span class="step-num">II</span>
+        <input type="checkbox" class="step-check" data-key="step-2">
+        <div class="step-body">
+          <h3>Sign in with your Minecraft account</h3>
+          <p>You need a paid <strong>Minecraft Java Edition</strong> account (Microsoft / Mojang). Trial or cracked versions won't connect — the server checks against Mojang.</p>
+        </div>
+      </label>
+    </li>
+
+    <li class="step">
+      <label>
+        <span class="step-num">III</span>
+        <input type="checkbox" class="step-check" data-key="step-3">
+        <div class="step-body">
+          <h3>Get the modpack</h3>
+          <p>Download <a href="origins-server-pack.zip" download="origins-server-pack.zip">origins-server-pack.zip</a> from the section just above (or scroll up to <em>The Grimoire</em>).</p>
+          <p>In CurseForge, choose <strong>Create Custom Profile → Import</strong> and select the zip.</p>
+          <p><em>If you already had this pack from before:</em> good news, you mostly don't need to change anything — just check the warning under <em>The Pack</em> below.</p>
+        </div>
+      </label>
+    </li>
+
+    <li class="step">
+      <label>
+        <span class="step-num">IV</span>
+        <input type="checkbox" class="step-check" data-key="step-4">
+        <div class="step-body">
+          <h3>Send your username to Enbyprofen</h3>
+          <p>For the whitelist. Send them your exact Minecraft username (case matters). They'll add you to the server's allow-list. Without this step, you'll get kicked the moment you try to join.</p>
+        </div>
+      </label>
+    </li>
+
+    <li class="step">
+      <label>
+        <span class="step-num">V</span>
+        <input type="checkbox" class="step-check" data-key="step-5">
+        <div class="step-body">
+          <h3>Launch the modpack</h3>
+          <p>Click <strong>Play</strong> on the <code>origins server pack (1)</code> profile. Minecraft will open. First launch is slow (30 – 90 seconds) because Forge is loading all the mods.</p>
+        </div>
+      </label>
+    </li>
+
+    <li class="step">
+      <label>
+        <span class="step-num">VI</span>
+        <input type="checkbox" class="step-check" data-key="step-6">
+        <div class="step-body">
+          <h3>Add the server</h3>
+          <p>On the main menu, click <strong>Multiplayer → Add Server</strong>.</p>
+          <p>Server Name: anything you like. <strong>Server Address:</strong> paste the address from the top of this page. Done.</p>
+        </div>
+      </label>
+    </li>
+
+    <li class="step">
+      <label>
+        <span class="step-num">VII</span>
+        <input type="checkbox" class="step-check" data-key="step-7">
+        <div class="step-body">
+          <h3>Join &amp; pick your origin</h3>
+          <p>Double-click the server in your list. After "Loading terrain…", the Origins screen will appear — pick the one that calls to you. You can re-pick later (see the <em>Incantations</em> below).</p>
+        </div>
+      </label>
+    </li>
+
+  </ol>
+</section>
+
+<!-- ──────────────────────────────────────── PACK ──────────────────────────────────────── -->
+<section class="pack">
+  <div class="section-head">
+    <span class="overline">What's Inside</span>
+    <h2>The Pack</h2>
+    <p class="section-intro">Eighteen mods, plus one optional (Oculus, for shaders). If you import the zip Enbyprofen sends, you'll have all of these.</p>
+  </div>
+
+  <div class="warning">
+    <strong>Important:</strong> if your copy of the pack still has <code>SkinRestorer</code> in the mod list, <strong>remove or disable it</strong>. It crashes the game on the Origins selection screen. The pack works fine without it — your skin will still appear normally.
+  </div>
+
+  <div class="mod-group">
+    <p class="mod-group-label">Origins</p>
+    <div class="mod-grid">
+      <div class="mod"><span class="mod-glyph">✦</span><span class="mod-name">Origins</span><span class="mod-tag">core</span></div>
+      <div class="mod"><span class="mod-glyph">✦</span><span class="mod-name">Origins++</span><span class="mod-tag">+addons</span></div>
+    </div>
+  </div>
+
+  <div class="mod-group">
+    <p class="mod-group-label">Libraries</p>
+    <div class="mod-grid">
+      <div class="mod"><span class="mod-glyph">✧</span><span class="mod-name">Architectury API</span></div>
+      <div class="mod"><span class="mod-glyph">✧</span><span class="mod-name">Caelus API</span></div>
+      <div class="mod"><span class="mod-glyph">✧</span><span class="mod-name">Curios API</span></div>
+      <div class="mod"><span class="mod-glyph">✧</span><span class="mod-name">Pehkui</span></div>
+      <div class="mod"><span class="mod-glyph">✧</span><span class="mod-name">GeckoLib</span></div>
+      <div class="mod"><span class="mod-glyph">✧</span><span class="mod-name">OctoLib (ShatterLib)</span></div>
+    </div>
+  </div>
+
+  <div class="mod-group">
+    <p class="mod-group-label">Fabric-on-Forge bridge</p>
+    <div class="mod-grid">
+      <div class="mod"><span class="mod-glyph">✦</span><span class="mod-name">Sinytra Connector</span></div>
+      <div class="mod"><span class="mod-glyph">✦</span><span class="mod-name">Forgified Fabric API</span></div>
+      <div class="mod"><span class="mod-glyph">✦</span><span class="mod-name">Connector Extras</span></div>
+    </div>
+  </div>
+
+  <div class="mod-group">
+    <p class="mod-group-label">Food &amp; farming</p>
+    <div class="mod-grid">
+      <div class="mod"><span class="mod-glyph">✧</span><span class="mod-name">Farmer's Delight</span></div>
+      <div class="mod"><span class="mod-glyph">✧</span><span class="mod-name">Rice Delight</span></div>
+      <div class="mod"><span class="mod-glyph">✧</span><span class="mod-name">Rustic Delight</span></div>
+      <div class="mod"><span class="mod-glyph">✧</span><span class="mod-name">Display Delight</span></div>
+    </div>
+  </div>
+
+  <div class="mod-group">
+    <p class="mod-group-label">World &amp; performance</p>
+    <div class="mod-grid">
+      <div class="mod"><span class="mod-glyph">✧</span><span class="mod-name">Cliff under a Tree</span></div>
+      <div class="mod"><span class="mod-glyph">✧</span><span class="mod-name">Embeddium</span><span class="mod-tag">perf</span></div>
+      <div class="mod"><span class="mod-glyph">✧</span><span class="mod-name">Packet Fixer</span><span class="mod-tag">net</span></div>
+      <div class="mod"><span class="mod-glyph">✧</span><span class="mod-name">Oculus</span><span class="mod-tag">optional</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────── INCANTATIONS ──────────────────────────────────────── -->
+<section class="incantations">
+  <div class="section-head">
+    <span class="overline">In-Game</span>
+    <h2>Useful Incantations</h2>
+    <p class="section-intro">Commands you'll likely want.</p>
+  </div>
+
+  <div class="spells">
+    <div class="spell">
+      <code>/origin gui @s</code>
+      <p>Open the Origins picker again — choose a different origin without starting a new world. (Op-only by default; ask Enbyprofen if it doesn't work.)</p>
+    </div>
+    <div class="spell">
+      <code>/spawn</code>
+      <p>Some servers have this set up. If not, just walk back. The spawn coords near you on first join are near <code>0, 65, 0</code>.</p>
+    </div>
+    <div class="spell">
+      <code>/help</code>
+      <p>Lists every command you have permission to run. Useful when you forget.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ──────────────────────────────────────── HEXES ──────────────────────────────────────── -->
+<section class="hexes">
+  <div class="section-head">
+    <span class="overline">When Things Break</span>
+    <h2>Hexes &amp; Remedies</h2>
+    <p class="section-intro">Common errors, and what they actually mean.</p>
+  </div>
+
+  <details>
+    <summary>"Outdated server" or "Outdated client"</summary>
+    <div>
+      <p>Your Minecraft version isn't 1.20.1. In CurseForge, check that the profile is set to <strong>Minecraft 1.20.1</strong> with <strong>Forge 47.4.10</strong>. The Vanilla launcher's "latest" version won't work — you must launch through the modpack.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>"Connection refused" or "Can't reach server"</summary>
+    <div>
+      <p>The server might be starting up (it auto-loads when someone joins, after a quiet period). Wait 30 seconds and try again. If it still fails, message Enbyprofen — the server might be off.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>Game crashes on the Origins selection screen</summary>
+    <div>
+      <p>Almost always <code>SkinRestorer</code>. Open your modpack folder → <code>mods</code> → delete or rename <code>skinrestorer-2.7.0+1.20-forge.jar</code>. Launch again. The Origins picker will work.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>"You are not whitelisted on this server"</summary>
+    <div>
+      <p>Enbyprofen hasn't added you yet, or there's a typo in your username. Send them a screenshot of your Minecraft profile name so they can copy it exactly.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>"Mod rejected by server" or mod list mismatch</summary>
+    <div>
+      <p>Your client has a different set of mods than the server. Re-import the modpack zip Enbyprofen sent (it's the source of truth). If they updated the pack, you'll need the new version.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>The game lags or stutters badly</summary>
+    <div>
+      <p>Modded Minecraft is heavier than vanilla. In CurseForge, allocate more RAM to the profile (aim for 4 – 6 GB). On a laptop, plug in the power adapter — battery mode throttles the CPU. Turn off shaders (Oculus) if you have them enabled.</p>
+    </div>
+  </details>
+</section>
+
+</div><!-- /.page -->
+
+<footer>
+  <div class="asterism">✦ · ✧ · ✦</div>
+  <p>Built for Enbyprofen and friends.<br>If something on this page is wrong or unclear, tell them.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
+
+<script>
+  // ── Checklist persistence ───────────────────────────────────────
+  (function() {
+    const checks = document.querySelectorAll('.step-check');
+    checks.forEach(cb => {
+      const key = cb.dataset.key;
+      if (!key) return;
+      try {
+        cb.checked = localStorage.getItem(key) === 'true';
+      } catch (e) { /* localStorage might be disabled */ }
+      cb.addEventListener('change', () => {
+        try { localStorage.setItem(key, cb.checked); } catch (e) {}
+      });
+    });
+  })();
+
+  // ── Copy to clipboard ───────────────────────────────────────────
+  (function() {
+    const btn = document.getElementById('copy-btn');
+    const addr = document.getElementById('server-address');
+    const toast = document.getElementById('toast');
+    if (!btn || !addr) return;
+
+    let toastTimer;
+    const showToast = (msg) => {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+    };
+
+    btn.addEventListener('click', async () => {
+      const text = addr.textContent.trim();
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } catch (e) {
+        // Fallback for older browsers / non-secure contexts
+        const range = document.createRange();
+        range.selectNode(addr);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        try { ok = document.execCommand('copy'); } catch (err) {}
+        sel.removeAllRanges();
+      }
+      if (ok) {
+        btn.classList.add('copied');
+        btn.textContent = 'Copied ✓';
+        showToast('Copied to clipboard');
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.textContent = 'Copy';
+        }, 1800);
+      } else {
+        showToast('Select & copy manually');
+      }
+    });
+  })();
+</script>
+
+</body>
+</html>
