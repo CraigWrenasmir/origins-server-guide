@@ -334,19 +334,6 @@
   }
   .grimoire-note em { color: var(--moon-warm); font-style: italic; }
 
-  /* —— Whitelist call-out —— */
-  .whitelist-note {
-    margin: 28px auto 0;
-    max-width: 560px;
-    padding: 20px 24px;
-    border-left: 2px solid var(--gold);
-    background: linear-gradient(90deg, rgba(212, 175, 55, 0.07), transparent 80%);
-    color: var(--moon-warm);
-    font-size: 0.97rem;
-  }
-  .whitelist-note strong { color: var(--gold); font-family: var(--display); letter-spacing: 0.05em; }
-  .whitelist-note .ign { font-family: var(--mono); color: var(--moon); background: var(--void-deep); padding: 1px 8px; border-radius: 2px; }
-
   /* —— Ritual steps —— */
   .ritual { padding-top: 80px; }
   .steps { list-style: none; padding: 0; margin: 0; counter-reset: step-counter; }
@@ -712,9 +699,6 @@
     <div class="stat"><dt>Region</dt><dd>Sydney, AU</dd></div>
   </dl>
 
-  <div class="whitelist-note">
-    <strong>One thing first.</strong> The server is whitelisted — only invited players can join. Once you've installed Minecraft, message Enbyprofen your exact Minecraft username (the one shown when you log in, e.g. <span class="ign">YourNameHere</span>) and they'll add you. Without that, the server will boot you out.
-  </div>
 </section>
 
 <!-- ──────────────────────────────────────── GRIMOIRE (DOWNLOAD) ──────────────────────────────────────── -->
@@ -731,14 +715,13 @@
       <span class="download-glyph">⬇</span>
       <span>Download the Pack</span>
     </a>
-    <p class="grimoire-note">Friends-only link — please don't share this beyond the server. The "proper" way to publish a modpack is via <em>Modrinth</em>, which we'll do later. For now, this is the quickest path to get you set up.</p>
   </div>
 </section>
 
 <!-- ──────────────────────────────────────── RITUAL ──────────────────────────────────────── -->
 <section class="ritual">
   <div class="section-head">
-    <span class="overline">Seven Steps</span>
+    <span class="overline">Six Steps</span>
     <h2>The Setup Ritual</h2>
     <p class="section-intro">Tick each one as you finish it. Your progress saves on this device, so you can come back later.</p>
   </div>
@@ -786,17 +769,6 @@
         <span class="step-num">IV</span>
         <input type="checkbox" class="step-check" data-key="step-4">
         <div class="step-body">
-          <h3>Send your username to Enbyprofen</h3>
-          <p>For the whitelist. Send them your exact Minecraft username (case matters). They'll add you to the server's allow-list. Without this step, you'll get kicked the moment you try to join.</p>
-        </div>
-      </label>
-    </li>
-
-    <li class="step">
-      <label>
-        <span class="step-num">V</span>
-        <input type="checkbox" class="step-check" data-key="step-5">
-        <div class="step-body">
           <h3>Launch the modpack</h3>
           <p>Click <strong>Play</strong> on the <code>origins server pack (1)</code> profile. Minecraft will open. First launch is slow (30 – 90 seconds) because Forge is loading all the mods.</p>
         </div>
@@ -805,8 +777,8 @@
 
     <li class="step">
       <label>
-        <span class="step-num">VI</span>
-        <input type="checkbox" class="step-check" data-key="step-6">
+        <span class="step-num">V</span>
+        <input type="checkbox" class="step-check" data-key="step-5">
         <div class="step-body">
           <h3>Add the server</h3>
           <p>On the main menu, click <strong>Multiplayer → Add Server</strong>.</p>
@@ -817,8 +789,8 @@
 
     <li class="step">
       <label>
-        <span class="step-num">VII</span>
-        <input type="checkbox" class="step-check" data-key="step-7">
+        <span class="step-num">VI</span>
+        <input type="checkbox" class="step-check" data-key="step-6">
         <div class="step-body">
           <h3>Join &amp; pick your origin</h3>
           <p>Double-click the server in your list. After "Loading terrain…", the Origins screen will appear — pick the one that calls to you. You can re-pick later (see the <em>Incantations</em> below).</p>
@@ -941,13 +913,6 @@
     <summary>Game crashes on the Origins selection screen</summary>
     <div>
       <p>Almost always <code>SkinRestorer</code>. Open your modpack folder → <code>mods</code> → delete or rename <code>skinrestorer-2.7.0+1.20-forge.jar</code>. Launch again. The Origins picker will work.</p>
-    </div>
-  </details>
-
-  <details>
-    <summary>"You are not whitelisted on this server"</summary>
-    <div>
-      <p>Enbyprofen hasn't added you yet, or there's a typo in your username. Send them a screenshot of your Minecraft profile name so they can copy it exactly.</p>
     </div>
   </details>
 
